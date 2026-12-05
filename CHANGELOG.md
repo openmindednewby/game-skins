@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Realm skins (SURGE-SAVE-1 D-SAVE-102 "Realms become skins"): optional `SkinBinding.hero` (`HeroLook`: a `HeroModel` file or a `HeroRecipe` built by the engine adapter, plus run, boost, drift, hit and optional jump `HeroPose`s) and optional `SkinBinding.scene` (`SceneKit<Ctx>`: ground, cards, ribbons, trails, sky and post hooks returning `ScenePart`s updated with a `RunFrame`). New third type parameter `SceneCtx` (default `never`); `contractVersion` stays 1 and existing skins compile unchanged. New enum `HeroSource`.
+
 ## 0.2.0
 
 - 2D board skins (SDG-1 "System design game" Q8): `BoardSkin<Keys>` contract (palette, type, chrome, board render, heat ramp, failure effect, motion, synthesized tones, hum), `heatAt`, and the enums `BoardProjection`, `PacketShape`, `Waveform`, `FilterKind`.
