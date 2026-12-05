@@ -1,6 +1,8 @@
 import type { MaterialBlending } from './materialBlending';
 import type { MaterialKind } from './materialKind';
 import type { MaterialSide } from './materialSide';
+import type { HeroLook } from './hero';
+import type { SceneKit } from './sceneKit';
 import type { ToneMapping } from './toneMapping';
 
 /** A file shipped by a skin, relative to the skin's asset folder; every one needs a licence row. */
@@ -81,8 +83,9 @@ export interface AudioSpec<Cue extends string = string> {
 
 export interface TierSpec { readonly maxTexture: 512 | 1024 | 2048; readonly shadows: boolean; readonly bloomScale: number; readonly hdri: boolean }
 
-/** Everything one skin owns for a game's `Role` and `Cue` lists; a forgotten role or cue is a type error. */
-export interface SkinBinding<Role extends string, Cue extends string = string> {
+/** Everything one skin owns for a game's `Role` and `Cue` lists; a forgotten role or cue is a type error.
+ * `SceneCtx` is the engine adapter's context handed to the optional scene hooks. */
+export interface SkinBinding<Role extends string, Cue extends string = string, SceneCtx = never> {
   readonly id: string;
   readonly contractVersion: 1;
   readonly roles: Readonly<Record<Role, RoleLook>>;
@@ -93,4 +96,6 @@ export interface SkinBinding<Role extends string, Cue extends string = string> {
   readonly semantics: SemanticColours;
   readonly audio: AudioSpec<Cue>;
   readonly tiers: { readonly mobile: TierSpec; readonly desktop: TierSpec };
+  readonly hero?: HeroLook;
+  readonly scene?: SceneKit<SceneCtx>;
 }

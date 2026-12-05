@@ -1,4 +1,5 @@
 export { EnvironmentRole } from './contract/environmentRole';
+export { HeroSource } from './contract/heroSource';
 export { MaterialBlending } from './contract/materialBlending';
 export { MaterialKind } from './contract/materialKind';
 export { MaterialSide } from './contract/materialSide';
@@ -21,6 +22,8 @@ export type {
   TierSpec,
   UiTokens,
 } from './contract/types';
+export type { HeroLook, HeroModel, HeroParam, HeroPose, HeroPoses, HeroRecipe, Vec3 } from './contract/hero';
+export type { RunFrame, SceneHook, SceneKit, ScenePart } from './contract/sceneKit';
 export { activeSkin, setActiveSkin } from './core/active';
 export { createAssetCache } from './core/assetCache';
 export type { AssetCache } from './core/assetCache';
